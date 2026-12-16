@@ -1,0 +1,54 @@
+#!/usr/bin/env bash
+
+set -uo pipefail
+
+case "${1:-}" in
+    -h|--help)
+        cat <<'EOF'
+Usage: newherdr
+
+Lay out the current herdr workspace with four tabs. Run it from a pane
+inside a herdr workspace.
+
+  Current tab   Renamed to "hx"; runs hx in the current pane
+  sh            One pane on top, two panes split along the bottom
+  ai            Runs cl
+  lg            Runs lazygit
+
+The sh tab is focused at the end.
+
+Options:
+  -h, --help    Show this help message and exit.
+EOF
+        exit 0
+        ;;
+esac
+
+if [[ -z "${HERDR_ENV:-}" ]]; then
+    echo "newherdr: not running inside a herdr pane" >&2
+    exit 1
+fi
+
+ws=$HERDR_WORKSPACE_ID
+cwd=$PWD
+
+herdr tab rename "$HERDR_TAB_ID" hx
+herdr pane run "$HERDR_PANE_ID" hx
+
+new_tab() {
+    herdr tab create --workspace "$ws" --cwd "$cwd" --label "$1" --no-focus
+}
+
+sh_resp=$(new_tab sh)
+sh_t=$(echo "$sh_resp" | jq -r '.result.tab.tab_id')
+sh_p=$(echo "$sh_resp" | jq -r '.result.root_pane.pane_id')
+ai_p=$(new_tab ai | jq -r '.result.root_pane.pane_id')
+lg_p=$(new_tab lg | jq -r '.result.root_pane.pane_id')
+
+sh_b=$(herdr pane split "$sh_p" --direction down --cwd "$cwd" --no-focus | jq -r '.result.pane.pane_id')
+herdr pane split "$sh_b" --direction right --cwd "$cwd" --no-focus >/dev/null
+
+herdr pane run "$ai_p" cl
+herdr pane run "$lg_p" lazygit
+
+herdr tab focus "$sh_t"
