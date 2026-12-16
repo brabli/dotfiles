@@ -27,3 +27,8 @@ desc = "Find files with `rg`"
 on = "<S-f>"
 run = "filter"
 desc = "Filter files"
+
+[[mgr.prepend_keymap]]
+on   = "U"
+run  = ["escape --select", "unyank"]
+desc = "Deselect all and cancel yank" # big deselect
