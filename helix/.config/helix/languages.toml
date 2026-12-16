@@ -1,6 +1,6 @@
 [[language]]
 name = "twig"
-language-servers = ["twiggy-language-server", "emmet-ls", "tailwindcss-language-server"]
+language-servers = ["twiggy-language-server", "emmet-ls", "tailwindcss-language-server", "symfony-lsp"]
 file-types = ["twig"]
 roots = ["templates"]
 
@@ -10,12 +10,13 @@ language-servers = ["vscode-html-language-server", "emmet-ls"]
 
 [[language]]
 name = "php"
+language-servers = ["intelephense", "symfony-lsp"]
 formatter = { command = "php-cs-fixer-wrapper", args = ["%{current_working_directory}"] }
 auto-format = true
 
 [[language]]
 name = "xml"
-language-servers = ['vscode-html-language-server']
+language-servers = ['vscode-html-language-server', 'symfony-lsp']
 file-types = ["xml", "xml.dist"]
 
 [[language]]
@@ -74,6 +75,10 @@ indent = { tab-width = 4, unit = " " }
 ##############################
 #######   LSP config   #######
 ##############################
+
+[language-server.symfony-lsp]
+command = "symfony-lsp"
+required-root-patterns = ["symfony.lock"]
 
 [language-server.twiggy-language-server]
 command = "twiggy-language-server"
