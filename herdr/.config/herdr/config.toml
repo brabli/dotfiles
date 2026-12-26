@@ -24,3 +24,6 @@ key = "prefix+a"
 type = "plugin_action"
 command = "yxhta.agents-picker.open"
 description = "agents picker"
+
+[experimental]
+kitty_graphics = true
