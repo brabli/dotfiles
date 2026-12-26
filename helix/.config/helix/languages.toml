@@ -114,3 +114,5 @@ command = "steel-language-server"
 command = "harper-ls"
 args = ["--stdio"]
 
+[language-server.harper-ls.config.harper-ls]
+dialect = "British"
