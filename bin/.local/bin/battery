@@ -1,0 +1,15 @@
+#!/bin/bash
+
+set -euo pipefail
+
+if [ "${1:-}" = "-h" ] || [ "${1:-}" = "--help" ]; then
+    echo "Usage: $(basename "$0") [OPTIONS]"
+    echo "Show the current battery percentage."
+    echo "Options:"
+    echo "  -h, --help    Show this help message and exit"
+    exit 0
+fi
+
+BATTERY_PERCENTAGE=$(cat /sys/class/power_supply/BAT1/capacity)
+printf "Battery: %s%%\n" "$BATTERY_PERCENTAGE"
+
